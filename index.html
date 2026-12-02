@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Góc nhỏ của mình</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f6f7f9; --card:#ffffff; --text:#1f2430; --muted:#6b7280; --line:#e5e7eb;
+  --accent:#e0457b; --in-bg:#fff1f5; --in-text:#4a1f33;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#14161b; --card:#1c1f26; --text:#eceef2; --muted:#9aa1ae; --line:#2b2f38;
+    --accent:#ff6b9d; --in-bg:#1d1219; --in-text:#fbe4ee;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14161b; --card:#1c1f26; --text:#eceef2; --muted:#9aa1ae; --line:#2b2f38;
+  --accent:#ff6b9d; --in-bg:#1d1219; --in-text:#fbe4ee;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.6;min-height:100vh}
+.hidden{display:none!important}
+#outer{max-width:640px;margin:0 auto;padding:48px 20px 64px;transition:opacity .6s,transform .6s}
+#outer.leave{opacity:0;transform:translateY(-12px)}
+h1{font-size:28px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 8px}
+.card ul{margin:0;padding-left:20px;color:var(--muted)}
+.card p{margin:0;color:var(--muted)}
+.lock{margin-top:28px;border-style:dashed}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+input{flex:1;min-width:120px;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;letter-spacing:.3em;text-align:center}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 20px;font-weight:600;background:var(--accent);color:#fff;transition:transform .15s,filter .15s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button:disabled{opacity:.6;cursor:default}
+#msg{min-height:22px;margin-top:10px;font-size:14px;color:var(--accent)}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#inner{position:fixed;inset:0;overflow-y:auto;background:var(--in-bg);color:var(--in-text);
+  padding:calc(40px + env(safe-area-inset-top,0px)) 22px calc(40px + env(safe-area-inset-bottom,0px));
+  display:flex;justify-content:center;align-items:flex-start;opacity:0;transition:opacity 1s}
+#inner.show{opacity:1}
+.wrap{position:relative;z-index:2;max-width:520px;width:100%;margin:auto 0}
+.line{font-size:19px;margin:0 0 18px;opacity:0;transform:translateY(14px);transition:opacity .9s,transform .9s}
+.line.in{opacity:1;transform:none}
+.line.big{font-size:26px;font-weight:700;color:var(--accent);line-height:1.4}
+.line.soft{font-size:16px}
+.line.soft.in{opacity:.85}
+.choices{display:flex;flex-direction:column;gap:12px;margin-top:26px;opacity:0;transition:opacity .9s}
+.choices.in{opacity:1}
+.choices button{padding:14px 20px;font-size:16px}
+.choices .friend{background:transparent;color:var(--in-text);border:1.5px solid var(--accent)}
+#answer{margin-top:24px;font-size:19px;font-weight:600;color:var(--accent);line-height:1.5}
+.heart{position:fixed;bottom:-30px;z-index:1;pointer-events:none;animation:floatUp linear forwards;opacity:.7}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.line,.choices,#outer,#inner{transition:none}.heart{display:none}}
+</style>
+</head>
+<body>
+<main id="outer">
+  <h1>Góc nhỏ của mình 🌿</h1>
+  <p class="sub">Vài dòng ghi chú, nhạc hay nghe và mấy thứ linh tinh.</p>
+  <div class="card"><h2>📚 Đang đọc dở</h2><ul><li>Một cuốn sách về thói quen nhỏ</li><li>Vài bài viết lưu từ tuần trước</li></ul></div>
+  <div class="card"><h2>🎧 Nhạc dạo này</h2><p>Toàn nhạc nhẹ nhàng, nghe lúc học bài hoặc đi ngủ.</p></div>
+  <div class="card"><h2>📝 Ghi chú</h2><p>Hôm nay trời đẹp, nhớ uống đủ nước nha.</p></div>
+  <div class="card lock">
+    <h2>🔒 Khu vực riêng tư</h2>
+    <p>Nhập mã để vào xem nha.</p>
+    <div class="row">
+      <input id="code" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" aria-label="Nhập mã">
+      <button id="go">Vào</button>
+    </div>
+    <div id="msg" role="status"></div>
+  </div>
+</main>
+
+<section id="inner" class="hidden" aria-live="polite"><div class="wrap" id="wrap"></div></section>
+
+<script>
+/* Lời tỏ tình đã được mã hóa (AES-256-GCM). Chỉ giải mã được khi nhập đúng mật mã. */
+const BLOB = "TsafLdsRqsvSZpvI8gKiPXZZALVllJO8xH23sSyQJY/gpicW7r4LAAZsk5yCZ7u7gXMsUC8za+w4D8Y+grz/yx26Mlo7jlG92vkJoAinabV0x4MLPCmw1MgqwAHGcd6IQqCoIzSQFFYUUeqbWeWTGqrAyL2R5sILpPw2ggzcSNyTF33XA9rIFR9GVu9FC3tqlbYOasOZIQvRzQyA1XerYes5P6RdTgrBsgPDFSbcjWPVjbAL78nLUKktIOVNNEOdliFi5eEGEh6Rw/YF+DzyyJzqJRzedy2O11VIDAOW7k0n6Q497DSS4ty5vI+N3nmllRGi/z0cxdsQarejLlamLWnFtqAZdWZOwhckK256KX5/Tn5N8U1V34Bt1YonrwEu7HkcsUZGTBm/AcKhufNhxSf0dCMbcuikmGLmp6fk7uFQFwz8iFk5T/lc0hDlLNzAayKnH7yhUXVWUkCblPO6wUVh0STMujj6lq853lApY+8mskCHxi87FaniiVR1h6piVkI50186SzO+8wwd5K4YU4KaEUwglAYPEEgazf5EUsqoUP0JU2dKvXpCWqR+weaq3pfzGza3KGff/ZYD1lxFCfU+HS2I41gSipPKN2SK8kwXXnmT7agklLqNZMHXkNwRxyo5NckTpUXQ1YHmeiL+CtoAZ+1Clgm3YvPd6zTQB4mt5DzjtdebeGFhHzh/wzPCCHgq0IOaGKKbdrp0gBpVm10kReWe0s+uEn/5pQgNBWbi7TQd8UD59gB4wu7vor0sCv/vzUamJMSJsmETCAYu4tsRb4jJySDCQDarSp5KbEf7OYZPQf45OTc9LcBmw93RYIWFRqFaPgZpOF26/2Uigs/3qMBCkENLtOCplL8zw8inj2xHI3D/8FF1IwaiSwFim/dvD2f37o+nPIN1fCF+65UfF7fPAytIrx6t/Z77LjNKzfDJCIrRE6FyI8+QsS4pMbh6laxeE9mz5y6zkbUP0Voq3F+EYHBsgp2RUFv1Bd3PAOV9mnqCiRAo5lNGuzLxK1YNWpcpILxjiL4cYJ1qoSyP26YLLPf0TVqwAgVx+0Ge3aVaAL7MER+xEjWBb7VlzerPleZ6ayTttRkBzzDNFBteCyYT1CZeoRf11/1u8LkUVV6eDDcF478PROOlpYzQmnUptC0nQB3WCklXgOOqYkCE4JehXCJnq3TeLNMRfib4vp+buz3rPatxkgzUuD5QN40epEOp2RRbTcYkXydt2bLXmBOF2AgkXCCd668uo4lJo/qLUbWS03IAKUTirzYwGKjVHVt7haXfHYmSpDz0XDd52IgQSjuW0d4vH39mkC5/jgRGgHYVfGyHJG+lbN2Mu8I1yWexhzLFnCG33HjYCOIsuVX63RNw1UVrRj1C22mhmD/QoMDSO+m6O+MqJqYnvVx9RuXQsvMsKxgleWkQVoLFbNSx3gzE2crX+yFO2xx0LFVr03Im3dWMJiwPC70mch2Cw22sMBfCdLPvq9MKZ9IGQBvjzqK5/9uSI1ufRLAJiIogaxEQl8cEXM+AayeD1x2ojArnmMKiz/MnSdH7V4RpdL1lHH+IhRudiZ58oq0SzXOXKW1keNF5tpwqTRge2TTJtbu89HVIJRUh/u/i8JSQvDFX1rn4XV4vnWynKt7ByJMMExLaLZ0NRVQFK55hrRnhwjXhqfY0kWAcPxjW4alHsYwLhvqtoBt8/wzWC+a1MrGTZih864rxEM4CSp/e/RSLJFfLaVb5akHwIz0ZRXJD33+YC67snkXDMSjxGb+kQrUosL54";
+const ITER = 200000;
+
+const $ = id => document.getElementById(id);
+const outer = $('outer'), inner = $('inner'), code = $('code'), msg = $('msg'), go = $('go');
+let fails = 0, heartTimer = null, busy = false;
+
+async function decrypt(pass){
+  const raw = Uint8Array.from(atob(BLOB), c => c.charCodeAt(0));
+  const salt = raw.slice(0,16), iv = raw.slice(16,28), data = raw.slice(28);
+  const mat = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:ITER, hash:'SHA-256'}, mat, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({name:'AES-GCM', iv}, key, data);
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+async function tryEnter(){
+  if (busy) return;
+  const pass = code.value.trim();
+  if (!pass) return;
+  if (!(window.crypto && crypto.subtle)){
+    msg.textContent = 'Trình duyệt chưa hỗ trợ. Hãy mở link bằng https nha.'; return;
+  }
+  busy = true; go.disabled = true; msg.textContent = 'Đang kiểm tra...';
+  let data = null;
+  try { data = await decrypt(pass); } catch(e){ data = null; }
+  busy = false; go.disabled = false;
+  if (data){
+    msg.textContent = '';
+    outer.classList.add('leave');
+    setTimeout(() => {
+      outer.classList.add('hidden');
+      $('wrap').innerHTML = data.html;
+      inner.classList.remove('hidden');
+      requestAnimationFrame(() => inner.classList.add('show'));
+      startStory(data);
+    }, 600);
+  } else {
+    fails++;
+    code.classList.remove('shake'); void code.offsetWidth; code.classList.add('shake');
+    msg.textContent = fails >= 3 ? 'Sai rồi nha 😄 Gợi ý: hỏi người gửi link cho bà á.' : 'Mã chưa đúng, thử lại nha.';
+    code.value = ''; code.focus();
+  }
+}
+go.addEventListener('click', tryEnter);
+code.addEventListener('keydown', e => { if (e.key === 'Enter') tryEnter(); });
+
+function startStory(data){
+  const items = [...document.querySelectorAll('#wrap .line'), $('choices')];
+  items.forEach((el, i) => setTimeout(() => el.classList.add('in'), 900 + i * 1700));
+  heartTimer = setInterval(() => spawnHeart(), 900);
+  const lock = () => { $('yes').disabled = true; $('friend').disabled = true; };
+  $('yes').addEventListener('click', () => {
+    lock(); $('answer').textContent = data.yes;
+    for (let i = 0; i < 40; i++) setTimeout(() => spawnHeart(true), i * 60);
+  });
+  $('friend').addEventListener('click', () => {
+    lock(); $('answer').textContent = data.friend; clearInterval(heartTimer);
+  });
+}
+
+function spawnHeart(burst){
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.textContent = ['💗','💖','💕','🌸'][Math.floor(Math.random()*4)];
+  h.style.left = Math.random()*100 + 'vw';
+  h.style.fontSize = (14 + Math.random()*22) + 'px';
+  h.style.animationDuration = (burst ? 2.5 + Math.random()*2 : 6 + Math.random()*5) + 's';
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 12000);
+}
+</script>
+</body>
+</html>
